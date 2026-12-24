@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلب — W Assist (مجاني · ويندوز وأندرويد) | شيس ماركت</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#0e0f13;--card:#171920;--card2:#1d2029;--line:#272a34;--txt:#e8eaf0;--mut:#8d93a3;
+--gold:#ffc23c;--gold2:#f0a500;--green:#2ecc71;--red:#ff5f6d;--r:14px;
+}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.85;font-size:15px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:50;background:#12141a;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:18px;height:62px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:20px;letter-spacing:-.3px}
+.logo i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:linear-gradient(140deg,var(--gold),var(--gold2));color:#141414;font-style:normal;font-size:18px}
+.logo span{background:linear-gradient(90deg,#fff,#ffd97a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.search{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;background:#1b1e26;border:1px solid var(--line);border-radius:10px;padding:0 12px;height:38px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--txt);font-family:inherit;font-size:13.5px}
+.search input::placeholder{color:#6c7280}
+nav.main{display:flex;gap:4px;margin-inline-start:auto}
+nav.main a{padding:8px 12px;border-radius:9px;font-size:13.5px;color:var(--mut);font-weight:600;transition:.15s}
+nav.main a:hover,nav.main a.on{background:#20232c;color:#fff}
+.btn-cur{border:1px solid var(--line);background:#1b1e26;color:var(--txt);border-radius:9px;padding:7px 11px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.crumbs{display:flex;flex-wrap:wrap;gap:7px;font-size:12.5px;color:var(--mut);padding:16px 0 0}
+.crumbs a:hover{color:var(--gold)}
+.crumbs b{color:#c3c8d4;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 330px;gap:20px;padding:16px 0 60px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.card+.card{margin-top:16px}
+.banner{position:relative;height:230px;background:repeating-conic-gradient(#1a1c23 0% 25%,#22252f 0% 50%) 0 0/56px 56px;display:grid;place-items:center;overflow:hidden}
+.banner:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,194,60,.22),transparent 62%)}
+.piece{position:relative;z-index:2;font-size:96px;color:var(--gold);text-shadow:0 12px 34px rgba(255,194,60,.5);line-height:1}
+.tag-month{position:absolute;z-index:3;top:14px;inset-inline-start:14px;background:linear-gradient(90deg,var(--gold),var(--gold2));color:#191100;font-weight:900;font-size:12px;padding:5px 12px;border-radius:8px}
+.tag-hot{position:absolute;z-index:3;top:14px;inset-inline-end:14px;background:var(--green);color:#06210f;font-weight:900;font-size:11.5px;padding:5px 11px;border-radius:8px}
+.plats{position:absolute;z-index:3;bottom:14px;display:flex;gap:7px}
+.plats span{background:rgba(10,12,16,.82);border:1px solid #333844;color:#cfd4de;border-radius:7px;padding:4px 11px;font-size:11.5px;font-weight:700;backdrop-filter:blur(4px)}
+.oh{padding:18px 20px 6px}
+.oh h1{font-size:24px;font-weight:900;letter-spacing:-.4px}
+.oh .sub{color:var(--gold);font-weight:700;font-size:14.5px;margin-top:6px}
+.fields{margin:16px 20px;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--card2)}
+.field{display:grid;grid-template-columns:150px 1fr;font-size:13.5px}
+.field+.field{border-top:1px solid var(--line)}
+.field dt{padding:11px 14px;color:var(--mut);border-inline-end:1px solid var(--line);font-weight:600;background:#1a1d25}
+.field dd{padding:11px 14px;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#22262f;border:1px solid #313640;border-radius:7px;padding:2px 10px;font-size:12.5px}
+.free{color:var(--green)}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);padding:0 14px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:none;border:0;color:var(--mut);font-family:inherit;font-size:13.5px;font-weight:700;padding:13px 14px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--gold);border-color:var(--gold)}
+.tabs button:hover{color:#fff}
+.pane{display:none;padding:20px}
+.pane.on{display:block}
+.pane h3{font-size:15.5px;margin:18px 0 8px;color:#fff}
+.pane h3:first-child{margin-top:0}
+.pane p{color:#c6cbd6;margin-bottom:10px}
+.pane ul{list-style:none;display:grid;gap:9px;margin:10px 0}
+.pane ul li{position:relative;padding-inline-start:26px;color:#c6cbd6;font-size:14px}
+.pane ul li:before{content:"◆";position:absolute;inset-inline-start:6px;color:var(--gold);font-size:10px;top:5px}
+.buy-hl{background:linear-gradient(90deg,rgba(255,194,60,.14),transparent);border-inline-start:3px solid var(--gold);border-radius:8px;padding:12px 14px;margin:14px 0;font-weight:700;color:#ffe9b8}
+.note{background:#12211a;border:1px solid #1f4030;color:#9ff0c0;border-radius:9px;padding:11px 14px;font-size:13.5px;margin-top:14px}
+.oshead{display:flex;align-items:center;gap:9px;font-weight:900;font-size:14.5px;color:#fff;margin:22px 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.oshead em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--mut);background:#22262f;border:1px solid #313640;border-radius:6px;padding:1px 8px}
+.steps{counter-reset:s;display:grid;gap:11px}
+.step{position:relative;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:13px 52px 13px 14px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1a1200;font-weight:900;font-size:13px}
+.step b{display:block;font-size:13.5px;color:#fff}
+.step span{font-size:13px;color:var(--mut)}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.spec{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px}
+.spec small{display:block;color:var(--mut);font-size:11.5px}
+.spec b{font-size:13.5px;color:var(--gold)}
+details{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:9px}
+details summary{cursor:pointer;font-weight:700;font-size:14px;color:#fff;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";float:left;color:var(--gold);font-weight:900}
+details[open] summary:after{content:"–"}
+details p{font-size:13.5px;color:var(--mut);margin:9px 0 0}
+.buybox{position:sticky;top:78px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.freetag{display:inline-block;background:rgba(46,204,113,.14);border:1px solid #1f4030;color:var(--green);font-weight:900;font-size:11.5px;padding:3px 10px;border-radius:7px;margin-bottom:10px}
+.price{display:flex;align-items:baseline;gap:9px}
+.price b{font-size:34px;font-weight:900;color:var(--green);letter-spacing:-1px}
+.price s{color:#6d7381;font-size:15px}
+.price em{font-size:12px;color:var(--mut);font-style:normal}
+.stock{font-size:12.5px;color:var(--green);margin-top:4px;font-weight:700}
+.ossel{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 6px}
+.os{background:var(--card2);border:1.5px solid var(--line);border-radius:11px;padding:11px 8px;text-align:center;cursor:pointer;font-family:inherit;color:var(--mut);font-weight:700;font-size:12.5px;line-height:1.5}
+.os b{display:block;font-size:19px;color:#fff;margin-bottom:2px}
+.os.on{border-color:var(--green);background:rgba(46,204,113,.1);color:#d7f8e4}
+.os.on b{color:var(--green)}
+.qty{display:flex;align-items:center;gap:10px;margin:12px 0}
+.qty label{font-size:13px;color:var(--mut)}
+.qty .ctrl{display:flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-inline-start:auto}
+.qty button{width:32px;height:32px;background:#22262f;border:0;color:#fff;font-size:16px;font-weight:900;cursor:pointer;font-family:inherit}
+.qty button:hover{background:#2c313c}
+.qty span{width:38px;text-align:center;font-weight:900;font-size:14px}
+.total{display:flex;justify-content:space-between;font-size:13.5px;color:var(--mut);border-top:1px dashed var(--line);padding-top:12px}
+.total b{color:var(--green);font-size:17px}
+.buy{width:100%;margin-top:14px;border:0;border-radius:11px;padding:14px;font-family:inherit;font-size:15.5px;font-weight:900;cursor:pointer;color:#06210f;background:linear-gradient(90deg,#4ade80,var(--green));box-shadow:0 8px 24px rgba(46,204,113,.24)}
+.buy:hover{filter:brightness(1.07)}
+.msg{width:100%;margin-top:9px;background:#22262f;border:1px solid #313640;color:#dfe3ec;border-radius:11px;padding:11px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.msg:hover{background:#2b303b}
+.seller{display:flex;align-items:center;gap:11px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(140deg,#4a5568,#2d3542);display:grid;place-items:center;font-weight:900;color:#ffd97a;font-size:16px;flex:none}
+.seller b{display:block;font-size:14px}
+.seller small{color:var(--mut);font-size:11.5px}
+.stars{color:var(--gold);letter-spacing:1px;font-size:12.5px}
+.safe{list-style:none;display:grid;gap:8px;margin-top:16px;font-size:12.5px;color:var(--mut)}
+.safe li{display:flex;gap:8px}
+.safe li:before{content:"✓";color:var(--green);font-weight:900}
+.rhead{display:flex;align-items:center;gap:16px;padding:18px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bigscore{font-size:42px;font-weight:900;color:var(--gold);line-height:1}
+.rhead .stars{font-size:16px}
+.rhead small{color:var(--mut);font-size:12px;display:block}
+.chips{display:flex;gap:7px;padding:14px 20px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.chip{background:#22262f;border:1px solid #313640;color:#cfd4de;border-radius:20px;padding:5px 13px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#1a1200}
+.rv{display:flex;gap:12px;padding:15px 20px;border-bottom:1px solid var(--line)}
+.rv:last-child{border-bottom:0}
+.rv .body{flex:1}
+.rv .top{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.rv .top b{color:#dfe3ec;font-size:13px}
+.rv .top .lot{background:#22262f;border:1px solid #313640;border-radius:6px;padding:1px 8px;font-size:11px}
+.rv p{font-size:13.5px;color:#cfd4de;margin-top:4px}
+.rv .st{color:var(--gold);font-size:11.5px;letter-spacing:1px}
+.more{width:100%;background:none;border:0;border-top:1px solid var(--line);color:var(--gold);font-family:inherit;font-weight:700;font-size:13px;padding:14px;cursor:pointer}
+.more:hover{background:#1b1e26}
+.mask{position:fixed;inset:0;background:rgba(6,7,10,.78);display:none;place-items:center;z-index:100;padding:16px}
+.mask.on{display:grid}
+.modal{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:400px;width:100%;padding:24px;text-align:center}
+.modal .ico{width:54px;height:54px;border-radius:50%;background:rgba(46,204,113,.15);color:var(--green);display:grid;place-items:center;font-size:26px;margin:0 auto 12px}
+.modal h3{font-size:18px;margin-bottom:6px}
+.modal p{font-size:13.5px;color:var(--mut)}
+.modal .ok{margin-top:16px;width:100%;border:0;border-radius:10px;padding:12px;background:var(--green);color:#06210f;font-weight:900;font-family:inherit;cursor:pointer}
+footer{border-top:1px solid var(--line);background:#12141a;padding:26px 0;font-size:12.5px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.buybox{position:static;order:-1}nav.main{display:none}.field{grid-template-columns:110px 1fr}.banner{height:190px}.piece{font-size:74px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <a class="logo" href="#"><i>♞</i><span>شيس ماركت</span></a>
+    <div class="search"><input placeholder="ابحث عن لعبة أو خدمة..."><span style="color:#6c7280">⌕</span></div>
+    <nav class="main">
+      <a href="#">الرئيسية</a><a class="on" href="#">الشطرنج</a><a href="#">Chess.com</a><a href="#">طلباتي</a>
+    </nav>
+    <button class="btn-cur">USD $</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="crumbs"><a href="#">الرئيسية</a>›<a href="#">الخدمات</a>›<a href="#">الشطرنج</a>›<b>W Assist</b></div>
+
+  <div class="grid">
+    <main>
+      <div class="card">
+        <div class="banner">
+          <span class="tag-month">اشتراك شهر</span>
+          <span class="tag-hot">🎁 مجاني 100%</span>
+          <div class="piece">♛</div>
+          <div class="plats"><span>🖥 ويندوز</span><span>🤖 أندرويد</span></div>
+        </div>
+
+        <div class="oh">
+          <h1>طلب — W Assist</h1>
+          <div class="sub">مساعدك الشخصي من مستوى الجراند ماستر في كل مباراة 👑 — مجانًا على الكمبيوتر والموبايل</div>
+        </div>
+
+        <dl class="fields">
+          <div class="field"><dt>السيرفر</dt><dd><span class="pill">♟ Chess.com</span></dd></div>
+          <div class="field"><dt>الوصف المختصر</dt><dd>W ASSIST 👑 مجاني — ويندوز + أندرويد 👑</dd></div>
+          <div class="field"><dt>السعر</dt><dd class="free">مجاني — 0 $ بدون أي رسوم</dd></div>
+          <div class="field"><dt>أنظمة التشغيل</dt><dd>Windows 10 / 11 — Android 8.0 فأعلى</dd></div>
+          <div class="field"><dt>صيغة الملف</dt><dd>EXE للكمبيوتر · APK للموبايل</dd></div>
+          <div class="field"><dt>التسليم</dt><dd class="free">فوري — تحميل مباشر</dd></div>
+        </dl>
+
+        <div class="tabs">
+          <button class="on" data-t="d">الوصف</button>
+          <button data-t="h">طريقة التشغيل والغش</button>
+          <button data-t="s">المواصفات</button>
+          <button data-t="f">الأسئلة الشائعة</button>
+          <button data-t="r">التقييمات (111)</button>
+        </div>
+
+        <section class="pane on" id="p-d">
+          <div class="buy-hl">👑 W Assist — جراند ماستر شخصي في كل مباراة… على ويندوز وأندرويد ومجانًا! 👑</div>
+          <p>عايز ترفع تقييمك من غير مجهود؟ تسيطر على كل مباراة؟ أو تبطّل أخطاء سخيفة في الوقت الضايع؟ W Assist هو الرفيق النهائي في الشطرنج، مبني مخصوص يودّي مستواك لقمة الهرم — على الكمبيوتر أو الموبايل، ومن غير ما تدفع مليم.</p>
+          <h3>🔥 ليه تختار W Assist؟</h3>
+          <ul>
+            <li><b>مجاني تمامًا:</b> مفيش سعر، مفيش بطاقة بنكية، مفيش اشتراك مخفي.</li>
+            <li><b>نسختين منفصلتين:</b> برنامج كامل لويندوز، وتطبيق أندرويد بـ Overlay عائم فوق تطبيق الشطرنج.</li>
+            <li><b>محرك من أعلى مستوى:</b> حساب فوري لأفضل الحركات مع إدراك عميق للمراكز.</li>
+            <li><b>لعب بشري وطبيعي:</b> إعدادات مرنة تخليك تندمج بشكل طبيعي، أو تفتح كل قوة المحرك وقت ما تحتاج.</li>
+            <li><b>تنصيب بضغطة:</b> تثبيت وإعداد في منتهى السهولة، بدون تعقيد ولا ضبط يدوي.</li>
+            <li><b>سريع وخفيف:</b> أداء سلس بدون أي تهنيج على الجهازين.</li>
+          </ul>
+          <h3>📦 اللي بتستلمه بعد التحميل:</h3>
+          <ul>
+            <li>برنامج W Assist بأحدث التحديثات (نسخة ويندوز + نسخة APK).</li>
+            <li>دليل تنصيب خطوة بخطوة لكل نظام.</li>
+            <li>دعم كامل للمستخدم — جاهزين نجاوبك ونساعدك تبدأ.</li>
+          </ul>
+          <div class="buy-hl">⚡ تحميل فوري بضغطة واحدة. خد نسختك دلوقتي وشوف الإيلو بيطير.</div>
+          <div class="note">مجاني بالكامل — بدون أي رسوم أو استرجاع مطلوب</div>
+        </section>
+
+        <section class="pane" id="p-h">
+          <div class="oshead">🖥 على ويندوز <em>EXE</em></div>
+          <div class="steps">
+            <div class="step"><b>نزّل ملف الـ EXE</b><span>اضغط «تحميل لويندوز» والرابط بيبدأ فورًا بدون تسجيل.</span></div>
+            <div class="step"><b>شغّل كمسؤول</b><span>كليك يمين على الملف ← Run as Administrator.</span></div>
+            <div class="step"><b>فعّل الترخيص</b><span>الصق مفتاح التفعيل المجاني المرفق مع الملف واختار «تفعيل».</span></div>
+            <div class="step"><b>اختار المحرك</b><span>Stockfish 16 للتقييم العالي، أو «سريع» للبلتز.</span></div>
+            <div class="step"><b>افتح Chess.com</b><span>البوت بيقرأ اللوحة أوتوماتيك ويرسم أفضل حركة بسهم أخضر.</span></div>
+          </div>
+
+          <div class="oshead">🤖 على أندرويد <em>APK · 8.0+</em></div>
+          <div class="steps">
+            <div class="step"><b>نزّل ملف الـ APK</b><span>من زر «تحميل لأندرويد» — سيب التحميل يكتمل.</span></div>
+            <div class="step"><b>اسمح بالمصادر غير المعروفة</b><span>الإعدادات ← التطبيقات ← التثبيت من مصادر خارجية ← اسمح للمتصفح أو مدير الملفات.</span></div>
+            <div class="step"><b>ثبّت وافتح التطبيق</b><span>اضغط الملف ← تثبيت ← افتح، وبعدها الصق مفتاح التفعيل المجاني.</span></div>
+            <div class="step"><b>اسمح بالظهور فوق التطبيقات</b><span>صلاحية Overlay ضرورية عشان الأسهم تظهر فوق تطبيق الشطرنج.</span></div>
+            <div class="step"><b>فعّل خدمة إمكانية الوصول</b><span>الإعدادات ← إمكانية الوصول ← W Assist ← تشغيل، عشان التطبيق يقرأ اللوحة.</span></div>
+            <div class="step"><b>افتح Chess.com واختار وضعك</b><span>شغّل البوت ← Overlay ← واضبط الدقة والتأخير من الزر العائم.</span></div>
+          </div>
+          <div class="note">ملاحظة: نسخة الأندرويد مش محتاجة روت ولا كمبيوتر — كل حاجة من الموبايل.</div>
+
+          <h3>إعدادات الغش الآمن (تمويه)</h3>
+          <ul>
+            <li><b>التأخير العشوائي:</b> خلّي وقت الحركة متغيّر من 1 لـ 8 ثواني، متحركش بسرعة ثابتة.</li>
+            <li><b>الدقة:</b> 85–90% كفاية للفوز في التصنيفات لحد 2000. الدقة 100% طول الوقت علامة واضحة.</li>
+            <li><b>الحركات البشرية:</b> سيب البوت يقترح 3 حركات وسيبة انت تختار منها، متلعبش أفضل حركة كل مرة.</li>
+            <li><b>الافتتاحيات:</b> استخدم ربرتوير افتتاحيات بشري، أو سيب البوت من الحركة 8.</li>
+            <li><b>الحد اليومي:</b> متلعبش أكتر من 8–10 مباريات متتالية بالبوت.</li>
+            <li><b>الأخطاء المقصودة:</b> كل 3–4 مباريات العب مباراة بنسبة دقة أقل شوية.</li>
+            <li><b>على الموبايل:</b> صغّر حجم زر الـ Overlay وخلّيه شفاف شوية عشان يبان طبيعي في الشاشة.</li>
+          </ul>
+        </section>
+
+        <section class="pane" id="p-s">
+          <h3>تفاصيل تقنية</h3>
+          <div class="specs">
+            <div class="spec"><small>السعر</small><b>مجاني</b></div>
+            <div class="spec"><small>الأنظمة</small><b>Windows · Android</b></div>
+            <div class="spec"><small>صيغة الملف</small><b>EXE / APK</b></div>
+            <div class="spec"><small>المحرك</small><b>Stockfish 16</b></div>
+            <div class="spec"><small>وضع التمويه</small><b>Humanized</b></div>
+            <div class="spec"><small>منصات مدعومة</small><b>Chess.com / Lichess</b></div>
+            <div class="spec"><small>أقل إصدار أندرويد</small><b>8.0</b></div>
+            <div class="spec"><small>صلاحيات الموبايل</small><b>Overlay + إمكانية الوصول</b></div>
+            <div class="spec"><small>يحتاج روت؟</small><b>لا</b></div>
+            <div class="spec"><small>مدة الاشتراك</small><b>30 يوم</b></div>
+            <div class="spec"><small>عدد الأجهزة</small><b>جهاز واحد</b></div>
+            <div class="spec"><small>اللغة</small><b>عربي / إنجليزي</b></div>
+          </div>
+        </section>
+
+        <section class="pane" id="p-f">
+          <details><summary>هل فيه أي رسوم فعلًا؟</summary><p>لا، مجاني بالكامل على ويندوز وأندرويد. مفيش دفع ولا بطاقة بنكية ولا تجديد تلقائي.</p></details>
+          <details><summary>هل التطبيق بيشتغل على أندرويد؟</summary><p>أيوه، نسخة APK كاملة لأندرويد 8.0 فأعلى، بتشغيل 
